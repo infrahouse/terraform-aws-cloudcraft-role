@@ -20,8 +20,8 @@ Cloudcraft's AWS account (`968898580625`).
 ```bash
 make bootstrap          # Install dependencies (pip packages from requirements.txt, git hooks)
 make format             # Format code (terraform fmt -recursive && black tests)
-make lint               # Check formatting (black --check, terraform fmt -check, tflint)
-make test               # Run pytest integration tests
+make lint               # Check style (black --check, terraform fmt -check, yamllint .github/workflows)
+make test               # terraform init -backend=false, then terraform validate (no tester role, no AWS test)
 make clean              # Remove .pytest_cache and .terraform directories
 ```
 

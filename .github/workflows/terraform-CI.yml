@@ -27,8 +27,27 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v5
 
+      # Terraform for make lint (terraform fmt) and make test (terraform init and validate)
+      - name: Setup Terraform
+        uses: hashicorp/setup-terraform@b9cd54a3c349d3f38e8881555d616ced269862dd  # v3.1.2
+        with:
+          terraform_wrapper: false
+
+      # The Python version infrahouse/workflows' terraform-module-ci.yml uses by default
+      - name: Set up Python
+        uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1  # v6.3.0
+        with:
+          python-version: '3.13'
+
       # Prepare Python environment
       - name: Setup Python Environment
         run: |
           make bootstrap
 
+      # Run all required linters
+      - name: Code Style Check
+        run: make lint
+
+      # terraform init without a backend, then terraform validate
+      - name: Terraform Tests
+        run: make test

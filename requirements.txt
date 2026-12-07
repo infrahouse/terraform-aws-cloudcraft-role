@@ -2,6 +2,7 @@ infrahouse-core ~= 1.1
 pytest-infrahouse ~= 0.24
 
 checkov ~= 3.2
+yamllint ~= 1.38
 
 mkdocs-glightbox ~= 0.4
 mkdocs-material ~= 9.7

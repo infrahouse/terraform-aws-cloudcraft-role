@@ -27,9 +27,12 @@ install-hooks:  ## Install repo hooks
 	@chmod +x .git/hooks/commit-msg
 
 
+# The module has no integration test: the test account has no tester role for it. Until it does, `test` checks
+# that the module initializes without a backend and validates, which needs no AWS credentials.
 .PHONY: test
-test:  ## Run tests on the module
-	pytest -xvvs tests/
+test:  ## Initialize the module without a backend and validate it
+	terraform init -backend=false -input=false
+	terraform validate
 
 
 .PHONY: test-keep
@@ -73,6 +76,7 @@ lint:  ## Lint the module
 	@echo "Check code style"
 	black --check tests
 	terraform fmt -check -recursive
+	yamllint .github/workflows
 
 .PHONY: docs
 docs: ## Generate terraform-docs
